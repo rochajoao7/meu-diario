@@ -1,4 +1,4 @@
-const CACHE_NAME = 'meu-financeiro-cache-v1';
+const CACHE_NAME = 'meu-financeiro-cache-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
