@@ -8,20 +8,23 @@
   <style>
     :root {
       --bg: #0d1117;
-      --surface: #161b22;
-      --surface-2: #1f2630;
-      --border: #30363d;
+      --surface: #151b23;
+      --surface-2: #1c232d;
+      --surface-3: #242d3a;
+      --border: rgba(240, 246, 252, 0.09);
+      --border-strong: rgba(240, 246, 252, 0.16);
       --text: #f0f6fc;
       --text-muted: #8b949e;
       --primary: #58a6ff;
-      --primary-bg: rgba(88, 166, 255, 0.16);
+      --primary-bg: rgba(88, 166, 255, 0.14);
+      --primary-glow: rgba(88, 166, 255, 0.25);
       --green: #3fb950;
-      --green-bg: rgba(63, 185, 80, 0.15);
+      --green-bg: rgba(63, 185, 80, 0.14);
       --red: #f85149;
-      --gold: #d29922;
-      --gold-bg: rgba(210, 153, 34, 0.16);
+      --gold: #e3b341;
+      --gold-bg: rgba(227, 179, 65, 0.14);
       --purple: #bc8cff;
-      --radius: 14px;
+      --radius: 16px;
     }
 
     * {
@@ -37,14 +40,17 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* TOPO FIXO INTEGRADO */
+    /* TOPO FIXO MODERNO */
     .top-shell {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--surface);
+      background: rgba(13, 17, 23, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -52,38 +58,40 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px 8px 14px;
+      padding: 12px 16px 8px 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 1.05rem;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.3px;
     }
 
     .brand .heart {
       color: var(--red);
+      font-size: 1.12rem;
     }
 
     .status-pill {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       background: var(--green-bg);
       color: var(--green);
-      border: 1px solid rgba(63, 185, 80, 0.3);
+      border: 1px solid rgba(63, 185, 80, 0.28);
     }
 
     .status-pill.offline {
       background: var(--gold-bg);
       color: var(--gold);
-      border-color: rgba(210, 153, 34, 0.3);
+      border-color: rgba(227, 179, 65, 0.28);
     }
 
     .status-dot {
@@ -91,6 +99,7 @@
       height: 6px;
       border-radius: 50%;
       background: currentColor;
+      box-shadow: 0 0 6px currentColor;
     }
 
     .header-actions {
@@ -101,50 +110,53 @@
 
     .icon-btn {
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      color: #ffffff;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 1.05rem;
-      font-weight: 900;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    /* DESTAQUE EM NEGRITO PARA OS ÍCONES DE OLHO E BACKUP */
-    .icon-btn.bold-icon {
-      border: 1.5px solid #484f58;
-      background: #242c37;
-      color: #ffffff;
-      font-weight: 900;
-      text-shadow: 0 0 1px #ffffff, 0 0 1px #ffffff;
-      filter: contrast(1.35) brightness(1.1);
+    .icon-btn:active {
+      transform: scale(0.93);
     }
 
-    .icon-btn.bold-icon.privacy-active {
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .icon-btn.privacy-active {
       border-color: var(--primary);
       background: var(--primary-bg);
-      box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.35);
+      color: var(--primary);
+      box-shadow: 0 0 12px var(--primary-glow);
     }
 
-    /* BARRA DE NAVEGAÇÃO DAS 4 PÁGINAS (LIMPA, SEM EMOJIS) */
+    /* BARRA DE NAVEGAÇÃO DAS 4 PÁGINAS (LIMPA E MODERNA) */
     .pages-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      padding: 4px 10px 10px 10px;
-      background: var(--surface);
+      gap: 6px;
+      padding: 6px 14px 12px 14px;
     }
 
     .page-tab-btn {
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
       padding: 9px 4px;
-      border-radius: 10px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -152,65 +164,80 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .page-tab-btn:active {
+      transform: scale(0.96);
     }
 
     .page-tab-btn.active {
       background: var(--primary-bg);
       color: var(--primary);
       border-color: rgba(88, 166, 255, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     /* CONTEÚDO */
     main {
       max-width: 640px;
       margin: 0 auto;
-      padding: 12px 14px 48px 14px;
+      padding: 14px 14px 48px 14px;
     }
 
     .page {
       display: none;
+      animation: fadeSlide 0.18s ease-out;
     }
 
     .page.active {
       display: block;
     }
 
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 16px;
       margin-bottom: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
     }
 
     .card-title {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-weight: 700;
     }
 
     .hero-card {
-      background: linear-gradient(145deg, #16202e 0%, #161b22 100%);
-      border-color: rgba(88, 166, 255, 0.35);
+      background: linear-gradient(155deg, #182334 0%, #151b23 65%);
+      border: 1px solid rgba(88, 166, 255, 0.32);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
 
     .big-value {
-      font-size: 1.85rem;
+      font-size: 2rem;
       font-weight: 800;
-      margin: 4px 0;
+      letter-spacing: -0.6px;
+      margin: 2px 0 6px 0;
     }
 
     .sub-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
     }
 
@@ -224,19 +251,22 @@
     .mini-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
     }
 
     .mini-card .label {
       font-size: 0.74rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      font-weight: 500;
     }
 
     .mini-card .val {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
     }
 
     .text-green { color: var(--green); }
@@ -245,14 +275,14 @@
     .text-primary { color: var(--primary); }
     .text-purple { color: var(--purple); }
 
-    /* SUB-ABAS PÁGINA 1 */
+    /* SUB-ABAS PÁGINA 1 (SEGMENTED CONTROL) */
     .sub-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--surface);
+      gap: 5px;
+      background: var(--surface-2);
       padding: 5px;
-      border-radius: 12px;
+      border-radius: 13px;
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
@@ -262,15 +292,17 @@
       border: none;
       color: var(--text-muted);
       padding: 9px 6px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .sub-tab-btn.active {
-      background: var(--primary-bg);
+      background: var(--surface);
       color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
     .sub-panel {
@@ -281,7 +313,7 @@
       display: block;
     }
 
-    /* FRASE MOTIVACIONAL NO RODAPÉ DA PÁGINA 1 (OPÇÃO 1: SERIFA CLÁSSICA EM ITÁLICO) */
+    /* FRASE MOTIVACIONAL NO RODAPÉ DA PÁGINA 1 */
     .closing-quote {
       text-align: center;
       font-family: Georgia, "Times New Roman", Times, serif;
@@ -289,49 +321,52 @@
       font-size: 0.96rem;
       color: var(--text-muted);
       letter-spacing: 0.2px;
-      margin-top: 18px;
+      margin-top: 20px;
       padding: 10px 8px 4px 8px;
+      opacity: 0.9;
     }
 
     /* INPUTS E BOTÕES */
     .form-group {
-      margin-bottom: 10px;
+      margin-bottom: 11px;
     }
 
     label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--text-muted);
       margin-bottom: 5px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     input, select, textarea {
       width: 100%;
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 12px;
+      border-radius: 11px;
       font-size: 0.92rem;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
     }
 
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 9px;
     }
 
     .btn {
       width: 100%;
       padding: 11px 14px;
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
@@ -339,22 +374,27 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: #08121e;
+      background: linear-gradient(180deg, #6cb2ff 0%, #4d97eb 100%);
+      color: #06101c;
     }
 
     .btn-green {
-      background: var(--green);
-      color: #06180a;
+      background: linear-gradient(180deg, #4ac75c 0%, #34a845 100%);
+      color: #041608;
     }
 
     .btn-outline {
       background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
     }
 
     /* PLANILHA MODERNA (PÁGINA 2) */
@@ -366,21 +406,22 @@
 
     .chip {
       flex: 1;
-      padding: 8px;
-      border-radius: 9px;
+      padding: 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       text-align: center;
+      transition: all 0.15s ease;
     }
 
     .chip.active {
       background: var(--primary-bg);
       color: var(--primary);
-      border-color: rgba(88, 166, 255, 0.4);
+      border-color: rgba(88, 166, 255, 0.42);
     }
 
     .sheet-wrap {
@@ -388,6 +429,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow-x: auto;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
     }
 
     table.modern-sheet {
@@ -399,28 +441,35 @@
     table.modern-sheet th {
       background: var(--surface-2);
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
       text-align: left;
-      padding: 10px 8px;
+      padding: 11px 9px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     table.modern-sheet td {
-      padding: 10px 8px;
+      padding: 11px 9px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
 
     table.modern-sheet tr:nth-child(even) {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.018);
+    }
+
+    table.modern-sheet tr:last-child td {
+      border-bottom: none;
     }
 
     .badge {
       display: inline-block;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 6px;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
     }
 
@@ -435,8 +484,8 @@
     }
 
     .pay-toggle {
-      padding: 5px 8px;
-      border-radius: 7px;
+      padding: 5px 9px;
+      border-radius: 8px;
       font-size: 0.72rem;
       font-weight: 700;
       border: 1px solid;
@@ -447,7 +496,7 @@
     .pay-toggle.pending {
       background: var(--gold-bg);
       color: var(--gold);
-      border-color: rgba(210, 153, 34, 0.4);
+      border-color: rgba(227, 179, 65, 0.4);
     }
 
     .pay-toggle.paid {
@@ -458,17 +507,30 @@
 
     .action-icons {
       display: flex;
-      gap: 4px;
+      gap: 5px;
     }
 
     .mini-icon {
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      border-radius: 6px;
-      padding: 4px 6px;
-      font-size: 0.75rem;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+    }
+
+    .mini-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
     }
 
     /* GRÁFICOS (PÁGINA 3) */
@@ -482,15 +544,15 @@
     .legend-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 9px;
       width: 100%;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .legend-item {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 0.78rem;
       color: var(--text-muted);
     }
@@ -503,19 +565,19 @@
     }
 
     .cat-bar-row {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .cat-bar-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
-      margin-bottom: 4px;
+      font-size: 0.81rem;
+      margin-bottom: 5px;
     }
 
     .bar-track {
       width: 100%;
-      height: 8px;
+      height: 9px;
       background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
@@ -524,7 +586,7 @@
     .bar-fill {
       height: 100%;
       border-radius: 999px;
-      background: var(--primary);
+      background: linear-gradient(90deg, #4d97eb 0%, #79b8ff 100%);
     }
 
     /* CALENDÁRIO & NOTAS (PÁGINA 4) */
@@ -532,13 +594,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 5px;
       text-align: center;
     }
 
@@ -551,17 +613,18 @@
 
     .cal-day {
       aspect-ratio: 1 / 1;
-      border-radius: 10px;
+      border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       position: relative;
+      transition: all 0.12s ease;
     }
 
     .cal-day.empty {
@@ -576,8 +639,9 @@
 
     .cal-day.selected {
       background: var(--primary);
-      color: #08121e;
+      color: #06101c;
       font-weight: 800;
+      box-shadow: 0 3px 10px var(--primary-glow);
     }
 
     .cal-day.has-note::after {
@@ -591,24 +655,24 @@
     }
 
     .cal-day.selected.has-note::after {
-      background: #08121e;
+      background: #06101c;
     }
 
     .size-selector {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .size-btn {
-      padding: 7px;
-      border-radius: 8px;
+      padding: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text-muted);
       font-size: 0.76rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -621,27 +685,27 @@
     .note-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--primary);
-      border-radius: 10px;
+      border-left: 3.5px solid var(--primary);
+      border-radius: 11px;
       padding: 10px 12px;
-      margin-top: 8px;
+      margin-top: 9px;
     }
 
     .note-card.small {
-      padding: 7px 10px;
-      font-size: 0.82rem;
+      padding: 8px 11px;
+      font-size: 0.83rem;
     }
 
     .note-card.medium {
-      padding: 11px 12px;
+      padding: 12px 13px;
       font-size: 0.9rem;
-      min-height: 68px;
+      min-height: 70px;
     }
 
     .note-card.large {
       padding: 14px;
       font-size: 0.95rem;
-      min-height: 120px;
+      min-height: 124px;
       line-height: 1.5;
     }
 
@@ -649,9 +713,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     /* MODAIS */
@@ -659,6 +723,7 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -672,11 +737,12 @@
 
     .modal-box {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
       width: 100%;
       max-width: 420px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
     .modal-head {
@@ -684,16 +750,16 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
 
     .list-item:last-child {
@@ -704,13 +770,13 @@
       text-align: center;
       color: var(--text-muted);
       font-size: 0.82rem;
-      padding: 14px 0;
+      padding: 16px 0;
     }
   </style>
 </head>
 <body>
 
-  <!-- TOPO FIXO COM AS 4 PÁGINAS LIMPAS -->
+  <!-- TOPO FIXO COM ÍCONES DESENHADOS EM NEGRITO E 4 ABAS LIMPAS -->
   <div class="top-shell">
     <div class="top-bar">
       <div class="brand">
@@ -721,8 +787,23 @@
         </span>
       </div>
       <div class="header-actions">
-        <button class="icon-btn bold-icon" id="btnPrivacy" title="Ocultar/Mostrar Valores" onclick="togglePrivacy()">👁️</button>
-        <button class="icon-btn bold-icon" title="Backup e Dados" onclick="openBackupModal()">💾</button>
+        <!-- ÍCONE DO OLHO DESENHADO EM NEGRITO -->
+        <button class="icon-btn" id="btnPrivacy" title="Ocultar/Mostrar Valores" onclick="togglePrivacy()">
+          <svg id="eyeSvg" viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3.2"></circle>
+          </svg>
+        </button>
+        <!-- ÍCONE DO CARTÃO DE MEMÓRIA / BACKUP DESENHADO EM NEGRITO -->
+        <button class="icon-btn" title="Backup e Dados" onclick="openBackupModal()">
+          <svg viewBox="0 0 24 24">
+            <path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path>
+            <line x1="9" y1="2" x2="9" y2="7"></line>
+            <line x1="12" y1="2" x2="12" y2="7"></line>
+            <line x1="15" y1="2" x2="15" y2="7"></line>
+            <rect x="8" y="13" width="8" height="5" rx="1"></rect>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -772,7 +853,7 @@
             <input type="number" id="fixedIncomeInput" step="0.01" placeholder="Ex: 1500.00" />
             <button class="btn btn-primary" onclick="saveFixedIncome()">Salvar Fixo</button>
           </div>
-          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:7px;">
             Entra automaticamente na abertura de cada mês.
           </p>
         </div>
@@ -794,7 +875,7 @@
         <div class="card">
           <div class="card-title">Meu Pagamento pelo Mês Trabalhado (10%)</div>
           <div class="big-value text-gold" id="retainedMonthDetail">R$ 0,00</div>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px; line-height:1.45;">
             Separado automaticamente sobre 10% do total ganho (Fixo + Extras) e já descontado do Saldo Livre.
           </p>
           <div class="sub-row">
@@ -826,14 +907,14 @@
             <span>(-) Gastos Diários realizados</span>
             <strong class="text-red" id="calcDailySpent">R$ 0,00</strong>
           </div>
-          <div class="list-item" style="border-top:1px solid var(--border); margin-top:4px; padding-top:10px;">
+          <div class="list-item" style="border-top:1px solid var(--border); margin-top:4px; padding-top:11px;">
             <strong>(=) Saldo Livre Restante</strong>
             <strong class="text-primary" id="calcFreeFinal">R$ 0,00</strong>
           </div>
         </div>
       </div>
 
-      <!-- FRASE NO FINAL DA PRIMEIRA PÁGINA (ESTILO CLÁSSICO SERIFADO EM ITÁLICO) -->
+      <!-- FRASE NO FINAL DA PRIMEIRA PÁGINA -->
       <p class="closing-quote">Dê o seu melhor, faça com amor.</p>
     </section>
 
@@ -896,7 +977,7 @@
           <tbody id="sheetBody"></tbody>
         </table>
       </div>
-      <p style="font-size:0.74rem; color:var(--text-muted); margin-top:8px; text-align:center;">
+      <p style="font-size:0.74rem; color:var(--text-muted); margin-top:9px; text-align:center;">
         Contas Fixas só abatem do Saldo Livre ao tocar em <strong>Pendente → Pago ✓</strong> e são mantidas automaticamente na virada do mês.
       </p>
     </section>
@@ -941,9 +1022,13 @@
     <section id="page-calendar" class="page">
       <div class="card">
         <div class="cal-header">
-          <button class="icon-btn" onclick="changeCalMonth(-1)">◀</button>
-          <strong id="calMonthTitle" style="text-transform:capitalize;">Mês / Ano</strong>
-          <button class="icon-btn" onclick="changeCalMonth(1)">▶</button>
+          <button class="icon-btn" onclick="changeCalMonth(-1)" title="Mês anterior">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <strong id="calMonthTitle" style="text-transform:capitalize; font-size:0.96rem;">Mês / Ano</strong>
+          <button class="icon-btn" onclick="changeCalMonth(1)" title="Próximo mês">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
         </div>
         <div class="cal-grid" id="calGrid"></div>
       </div>
@@ -973,13 +1058,15 @@
     <div class="modal-box">
       <div class="modal-head">
         <span>Backup Offline & Dados</span>
-        <button class="icon-btn" onclick="closeBackupModal()">✕</button>
+        <button class="icon-btn" onclick="closeBackupModal()">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
-      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
-        Dados salvos offline no celular. Exporte uma cópia de segurança sempre que quiser.
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px; line-height:1.45;">
+        Seus dados ficam salvos offline no celular. Exporte uma cópia de segurança sempre que quiser.
       </p>
       <div class="form-group">
-        <button class="btn btn-primary" onclick="exportBackup()">⬇ Exportar Backup (.json)</button>
+        <button class="btn btn-primary" onclick="exportBackup()">Exportar Backup (.json)</button>
       </div>
       <div class="form-group">
         <label>Restaurar Backup (.json):</label>
@@ -993,7 +1080,9 @@
     <div class="modal-box">
       <div class="modal-head">
         <span>Editar Lançamento</span>
-        <button class="icon-btn" onclick="closeEditModal()">✕</button>
+        <button class="icon-btn" onclick="closeEditModal()">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
       <input type="hidden" id="editExpId" />
       <div class="form-group">
@@ -1023,6 +1112,20 @@
 
   <script>
     const STORAGE_KEY = 'meu_financeiro_v1_data';
+
+    const SVG_EDIT = `<svg viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
+    const SVG_TRASH = `<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>`;
+
+    const EYE_OPEN_SVG = `
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3.2"></circle>
+    `;
+
+    const EYE_HIDDEN_SVG = `
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3.2"></circle>
+      <line x1="3" y1="3" x2="21" y2="21"></line>
+    `;
 
     function getCurrentMonthKey() {
       const d = new Date();
@@ -1087,11 +1190,13 @@
 
     function updatePrivacyButtonUI() {
       const btn = document.getElementById('btnPrivacy');
-      btn.textContent = '👁️';
+      const svg = document.getElementById('eyeSvg');
       if (state.privacyMode) {
         btn.classList.add('privacy-active');
+        svg.innerHTML = EYE_HIDDEN_SVG;
       } else {
         btn.classList.remove('privacy-active');
+        svg.innerHTML = EYE_OPEN_SVG;
       }
     }
 
@@ -1271,7 +1376,7 @@
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <span class="text-green"><strong>${formatMoney(item.amount)}</strong></span>
-              <button class="mini-icon" onclick="removeExtraIncome('${item.id}')">🗑️</button>
+              <button class="mini-icon" onclick="removeExtraIncome('${item.id}')" title="Excluir">${SVG_TRASH}</button>
             </div>
           </div>
         `).join('');
@@ -1319,8 +1424,8 @@
             <td>${statusBtn}</td>
             <td>
               <div class="action-icons">
-                <button class="mini-icon" onclick="openEditModal('${item.id}')">✏️</button>
-                <button class="mini-icon" onclick="deleteExpense('${item.id}')">🗑️</button>
+                <button class="mini-icon" onclick="openEditModal('${item.id}')" title="Editar">${SVG_EDIT}</button>
+                <button class="mini-icon" onclick="deleteExpense('${item.id}')" title="Excluir">${SVG_TRASH}</button>
               </div>
             </td>
           </tr>
@@ -1343,7 +1448,7 @@
         donutArea.innerHTML = '<div class="empty-msg">Adicione ganhos ou gastos para visualizar o gráfico.</div>';
       } else {
         const slices = [
-          { label: '10% Retido', val: t.retained10, color: '#d29922' },
+          { label: '10% Retido', val: t.retained10, color: '#e3b341' },
           { label: 'Fixas Pagas', val: t.fixedPaid, color: '#bc8cff' },
           { label: 'Diários', val: t.dailySpent, color: '#f85149' },
           { label: 'Saldo Livre', val: freePos, color: '#3fb950' }
@@ -1367,11 +1472,11 @@
 
         donutArea.innerHTML = `
           <svg width="150" height="150" viewBox="0 0 150 150" style="transform: rotate(-90deg);">
-            <circle r="${radius}" cx="75" cy="75" fill="transparent" stroke="#28313e" stroke-width="18" />
+            <circle r="${radius}" cx="75" cy="75" fill="transparent" stroke="#242d3a" stroke-width="18" />
             ${circles}
           </svg>
           <div style="margin-top:-92px; margin-bottom:58px; text-align:center;">
-            <div style="font-size:1.25rem; font-weight:800;">${committedPct}%</div>
+            <div style="font-size:1.28rem; font-weight:800;">${committedPct}%</div>
             <div style="font-size:0.68rem; color:var(--text-muted);">Comprometido</div>
           </div>
           <div class="legend-grid">
@@ -1486,7 +1591,7 @@
           <div class="note-card ${n.size}">
             <div class="note-meta">
               <span>${sizeLabels[n.size] || 'Nota'} • ${n.time}</span>
-              <button class="mini-icon" onclick="deleteDayNote('${selectedDateISO}', '${n.id}')">🗑️</button>
+              <button class="mini-icon" onclick="deleteDayNote('${selectedDateISO}', '${n.id}')" title="Excluir">${SVG_TRASH}</button>
             </div>
             <div style="white-space: pre-wrap;">${n.text}</div>
           </div>
