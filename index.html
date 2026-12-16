@@ -75,33 +75,6 @@
       font-size: 1.12rem;
     }
 
-    .status-pill {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid rgba(63, 185, 80, 0.28);
-    }
-
-    .status-pill.offline {
-      background: var(--gold-bg);
-      color: var(--gold);
-      border-color: rgba(227, 179, 65, 0.28);
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 6px currentColor;
-    }
-
     .header-actions {
       display: flex;
       align-items: center;
@@ -809,10 +782,6 @@
     <div class="top-bar">
       <div class="brand">
         <span>Meu Financeiro <span class="heart">♥</span></span>
-        <span id="connStatus" class="status-pill">
-          <span class="status-dot"></span>
-          <span id="connText">Online</span>
-        </span>
       </div>
       <div class="header-actions">
         <!-- ÍCONE DO OLHO DESENHADO EM NEGRITO -->
@@ -1708,21 +1677,6 @@
       reader.readAsText(file);
     }
 
-    function updateOnlineStatus() {
-      const pill = document.getElementById('connStatus');
-      const text = document.getElementById('connText');
-      if (navigator.onLine) {
-        pill.classList.remove('offline');
-        text.textContent = 'Online';
-      } else {
-        pill.classList.add('offline');
-        text.textContent = 'Offline';
-      }
-    }
-
-    window.addEventListener('online', updateOnlineStatus);
-    window.addEventListener('offline', updateOnlineStatus);
-
     function renderAll() {
       renderHome();
       renderSheet();
@@ -1734,7 +1688,6 @@
     requestPersistentStorage();
     checkBackupReminder();
     updatePrivacyButtonUI();
-    updateOnlineStatus();
     renderAll();
   </script>
 </body>
